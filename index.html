@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06245f" />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <form class="search" id="searchForm">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="cityInput" type="search" placeholder="Search city..." autocomplete="off" aria-label="Search city" />
+        <button type="submit">Search</button>
+      </form>
+      <div class="location-pill"><span>📍</span><span id="locationName">Chandigarh</span><span class="chevron">⌄</span></div>
+    </header>
+
+    <section class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow" id="countryName">INDIA</p>
+        <h1 id="cityName">Chandigarh</h1>
+        <p class="country">📍 <span id="countryLabel">India</span></p>
+        <div class="temperature"><span id="currentTemp">--</span><span class="degree">°C</span></div>
+        <p class="condition"><span id="conditionIcon">⛅</span><span id="conditionText">Loading weather...</span></p>
+        <p class="updated" id="updatedAt">Connecting to live weather data</p>
+      </div>
+      <div class="weather-art" id="weatherArt" aria-hidden="true">🌤️</div>
+      <div class="metrics">
+        <article class="metric"><span class="metric-icon">💧</span><div><p>Humidity</p><strong id="humidity">--%</strong></div></article>
+        <article class="metric"><span class="metric-icon">🌬️</span><div><p>Wind Speed</p><strong id="wind">-- km/h</strong></div></article>
+        <article class="metric"><span class="metric-icon">👁️</span><div><p>Visibility</p><strong id="visibility">-- km</strong></div></article>
+        <article class="metric"><span class="metric-icon">☀️</span><div><p>UV Index</p><strong id="uv">--</strong></div></article>
+      </div>
+    </section>
+
+    <section class="forecast panel light-panel">
+      <div class="section-heading">
+        <h2><span class="heading-icon">▦</span> 7-Day Forecast</h2>
+        <span class="live-label">LIVE FORECAST</span>
+      </div>
+      <div class="forecast-grid" id="forecastGrid">
+        <p class="loading">Loading 7-day forecast...</p>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="trend panel light-panel">
+        <h2><span class="heading-icon">♨</span> Temperature Trend</h2>
+        <div class="chart-wrap"><svg id="temperatureChart" viewBox="0 0 760 190" role="img" aria-label="Seven day temperature trend"></svg></div>
+        <div class="chart-legend"><span class="legend-dot"></span> Daily maximum temperature</div>
+      </article>
+      <aside class="alerts panel light-panel">
+        <h2><span class="alert-symbol">!</span> Weather Alert</h2>
+        <div class="alert-card" id="alertCard">
+          <span class="alert-weather" id="alertIcon">🌦️</span>
+          <div><strong id="alertTitle">Checking forecast</strong><p id="alertMessage">Looking for rain or unusual weather.</p></div>
+          <span class="alert-arrow">›</span>
+        </div>
+        <div class="tip"><span>💡</span><p id="weatherTip">Tip: Check the forecast before heading out.</p></div>
+      </aside>
+    </section>
+    <footer>Weather Dashboard <span>•</span> Live data from Open-Meteo</footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
